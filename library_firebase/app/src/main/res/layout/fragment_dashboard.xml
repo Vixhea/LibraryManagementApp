@@ -1,0 +1,217 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingTop="24dp"
+        android:paddingBottom="24dp">
+
+        <!-- Header -->
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:paddingStart="24dp" android:paddingEnd="24dp"
+            android:paddingBottom="16dp">
+            <TextView android:id="@+id/tv_welcome" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:text="Welcome!" android:textColor="@color/stat_total_text"
+                android:textSize="32sp" android:fontFamily="sans-serif-medium" android:letterSpacing="-0.01" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:layout_marginTop="4dp" android:text="Here's your library overview"
+                android:textColor="@color/stat_label_text" android:textSize="15sp" />
+        </LinearLayout>
+
+        <!-- Search Bar -->
+        <com.google.android.material.textfield.TextInputLayout
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginStart="16dp" android:layout_marginEnd="16dp" android:layout_marginBottom="16dp"
+            android:hint="Search books by title, author, category..."
+            app:startIconDrawable="@android:drawable/ic_menu_search">
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/et_dash_search" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:inputType="text" android:imeOptions="actionSearch" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <!-- Search Results (hidden by default) -->
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rv_search_results" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:paddingStart="8dp" android:paddingEnd="8dp"
+            android:nestedScrollingEnabled="false" android:visibility="gone" />
+
+        <!-- Borrow Quota (student only) -->
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginStart="16dp" android:layout_marginEnd="16dp" android:layout_marginBottom="12dp"
+            app:cardCornerRadius="12dp" app:cardElevation="0dp" app:cardBackgroundColor="@color/quota_card_bg">
+            <TextView android:id="@+id/tv_borrow_quota" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:padding="14dp" android:textColor="@color/quota_card_text"
+                android:textSize="14sp" android:textStyle="bold" android:visibility="gone" />
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Stat Cards -->
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:paddingStart="24dp" android:paddingEnd="24dp">
+
+            <com.google.android.material.card.MaterialCardView android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:layout_marginBottom="12dp"
+                app:cardBackgroundColor="@color/stat_card_bg" app:cardCornerRadius="16dp" app:cardElevation="0dp">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="horizontal" android:padding="20dp" android:gravity="center_vertical">
+                    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                        android:layout_weight="1" android:orientation="vertical">
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="Total Books" android:textColor="@color/stat_label_text" android:textSize="13sp" />
+                        <TextView android:id="@+id/tv_total_books" android:layout_width="wrap_content"
+                            android:layout_height="wrap_content" android:layout_marginTop="4dp"
+                            android:text="0" android:textColor="@color/stat_total_text" android:textSize="36sp"
+                            android:fontFamily="sans-serif-light" />
+                    </LinearLayout>
+                    <View android:layout_width="56dp" android:layout_height="56dp"
+                        android:background="@drawable/stat_circle_blue" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="horizontal" android:weightSum="2">
+                <com.google.android.material.card.MaterialCardView android:layout_width="0dp"
+                    android:layout_height="wrap_content" android:layout_weight="1"
+                    android:layout_marginEnd="6dp" android:layout_marginBottom="12dp"
+                    app:cardBackgroundColor="@color/stat_card_bg" app:cardCornerRadius="16dp" app:cardElevation="0dp">
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:orientation="vertical" android:padding="20dp">
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="Issued" android:textColor="@color/stat_label_text" android:textSize="13sp" />
+                        <TextView android:id="@+id/tv_books_issued" android:layout_width="wrap_content"
+                            android:layout_height="wrap_content" android:layout_marginTop="8dp"
+                            android:text="0" android:textColor="@color/stat_issued_text" android:textSize="32sp"
+                            android:fontFamily="sans-serif-light" />
+                        <View android:layout_width="40dp" android:layout_height="40dp"
+                            android:layout_marginTop="12dp" android:background="@drawable/stat_circle_red" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+                <com.google.android.material.card.MaterialCardView android:layout_width="0dp"
+                    android:layout_height="wrap_content" android:layout_weight="1"
+                    android:layout_marginStart="6dp" android:layout_marginBottom="12dp"
+                    app:cardBackgroundColor="@color/stat_card_bg" app:cardCornerRadius="16dp" app:cardElevation="0dp">
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:orientation="vertical" android:padding="20dp">
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="Available" android:textColor="@color/stat_label_text" android:textSize="13sp" />
+                        <TextView android:id="@+id/tv_books_available" android:layout_width="wrap_content"
+                            android:layout_height="wrap_content" android:layout_marginTop="8dp"
+                            android:text="0" android:textColor="@color/available" android:textSize="32sp"
+                            android:fontFamily="sans-serif-light" />
+                        <View android:layout_width="40dp" android:layout_height="40dp"
+                            android:layout_marginTop="12dp" android:background="@drawable/stat_circle_teal" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Admin Panel -->
+        <LinearLayout android:id="@+id/ll_admin_section" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:orientation="vertical"
+            android:paddingStart="16dp" android:paddingEnd="16dp" android:paddingBottom="8dp"
+            android:visibility="gone">
+
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:layout_marginBottom="8dp" android:text="Admin Panel"
+                android:textSize="18sp" android:textStyle="bold" android:textColor="@color/text_primary" />
+
+            <com.google.android.material.card.MaterialCardView android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:layout_marginBottom="8dp"
+                app:cardCornerRadius="12dp" app:cardBackgroundColor="@color/overdue_card_bg">
+                <TextView android:id="@+id/tv_overdue_count" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:padding="14dp"
+                    android:textColor="@color/overdue_card_text" android:textStyle="bold" android:textSize="14sp" />
+            </com.google.android.material.card.MaterialCardView>
+
+            <TextView android:id="@+id/tv_low_stock_header" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:text="⚠ Low Stock Books (1 copy remaining)"
+                android:textStyle="bold" android:textSize="15sp" android:textColor="@color/low_stock_text"
+                android:layout_marginTop="4dp" android:layout_marginBottom="4dp" android:visibility="gone" />
+
+            <androidx.recyclerview.widget.RecyclerView android:id="@+id/rv_low_stock"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:nestedScrollingEnabled="false" android:visibility="gone" />
+
+            <com.google.android.material.button.MaterialButton android:id="@+id/btn_user_management"
+                style="@style/Widget.Material3.Button" android:layout_width="match_parent"
+                android:layout_height="52dp" android:layout_marginTop="8dp"
+                android:text="👤 Manage Users" android:textSize="15sp" />
+        </LinearLayout>
+
+        <!-- Browse by Category -->
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:paddingTop="16dp">
+
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="horizontal" android:paddingStart="24dp" android:paddingEnd="24dp"
+                android:gravity="center_vertical" android:layout_marginBottom="20dp">
+                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_weight="1" android:orientation="vertical">
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="Browse by Category" android:textColor="@color/category_header_text"
+                        android:textSize="20sp" android:fontFamily="sans-serif-medium" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp" android:text="Explore our curated collections"
+                        android:textColor="@color/category_subtext" android:textSize="13sp" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <HorizontalScrollView android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:scrollbars="none" android:paddingStart="24dp" android:paddingEnd="24dp"
+                android:clipToPadding="false">
+                <com.google.android.material.chip.ChipGroup android:id="@+id/chip_group_categories"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    app:singleSelection="true" app:chipSpacingHorizontal="6dp">
+                    <com.google.android.material.chip.Chip android:id="@+id/chip_all"
+                        style="@style/Widget.Material3.Chip.Filter" android:layout_width="wrap_content"
+                        android:layout_height="40dp" android:text="All" android:checked="true"
+                        app:chipBackgroundColor="@color/chip_background_selector" app:chipStrokeWidth="0dp"
+                        android:textColor="@color/chip_text_selector" app:chipCornerRadius="100dp"
+                        android:textSize="13sp" app:chipMinHeight="40dp" android:fontFamily="sans-serif-medium" />
+                    <com.google.android.material.chip.Chip android:id="@+id/chip_fiction"
+                        style="@style/Widget.Material3.Chip.Filter" android:layout_width="wrap_content"
+                        android:layout_height="40dp" android:text="Fiction"
+                        app:chipBackgroundColor="@color/chip_background_selector" app:chipStrokeWidth="0dp"
+                        android:textColor="@color/chip_text_selector" app:chipCornerRadius="100dp"
+                        android:textSize="13sp" app:chipMinHeight="40dp" android:fontFamily="sans-serif-medium" />
+                    <com.google.android.material.chip.Chip android:id="@+id/chip_science"
+                        style="@style/Widget.Material3.Chip.Filter" android:layout_width="wrap_content"
+                        android:layout_height="40dp" android:text="Sci-Fi"
+                        app:chipBackgroundColor="@color/chip_background_selector" app:chipStrokeWidth="0dp"
+                        android:textColor="@color/chip_text_selector" app:chipCornerRadius="100dp"
+                        android:textSize="13sp" app:chipMinHeight="40dp" android:fontFamily="sans-serif-medium" />
+                    <com.google.android.material.chip.Chip android:id="@+id/chip_fantasy"
+                        style="@style/Widget.Material3.Chip.Filter" android:layout_width="wrap_content"
+                        android:layout_height="40dp" android:text="Fantasy"
+                        app:chipBackgroundColor="@color/chip_background_selector" app:chipStrokeWidth="0dp"
+                        android:textColor="@color/chip_text_selector" app:chipCornerRadius="100dp"
+                        android:textSize="13sp" app:chipMinHeight="40dp" android:fontFamily="sans-serif-medium" />
+                    <com.google.android.material.chip.Chip android:id="@+id/chip_cs"
+                        style="@style/Widget.Material3.Chip.Filter" android:layout_width="wrap_content"
+                        android:layout_height="40dp" android:text="CS"
+                        app:chipBackgroundColor="@color/chip_background_selector" app:chipStrokeWidth="0dp"
+                        android:textColor="@color/chip_text_selector" app:chipCornerRadius="100dp"
+                        android:textSize="13sp" app:chipMinHeight="40dp" android:fontFamily="sans-serif-medium" />
+                    <com.google.android.material.chip.Chip android:id="@+id/chip_romance"
+                        style="@style/Widget.Material3.Chip.Filter" android:layout_width="wrap_content"
+                        android:layout_height="40dp" android:text="Romance"
+                        app:chipBackgroundColor="@color/chip_background_selector" app:chipStrokeWidth="0dp"
+                        android:textColor="@color/chip_text_selector" app:chipCornerRadius="100dp"
+                        android:textSize="13sp" app:chipMinHeight="40dp" android:fontFamily="sans-serif-medium" />
+                </com.google.android.material.chip.ChipGroup>
+            </HorizontalScrollView>
+
+            <androidx.recyclerview.widget.RecyclerView android:id="@+id/rv_category_books"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="16dp" android:paddingStart="20dp" android:paddingEnd="20dp"
+                android:clipToPadding="false" android:nestedScrollingEnabled="false" />
+        </LinearLayout>
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

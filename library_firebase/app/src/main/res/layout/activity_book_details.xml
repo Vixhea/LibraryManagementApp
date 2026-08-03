@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="match_parent">
+
+    <com.google.android.material.appbar.AppBarLayout android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+        <androidx.appcompat.widget.Toolbar android:id="@+id/toolbar"
+            android:layout_width="match_parent" android:layout_height="?attr/actionBarSize"
+            app:title="Book Details" />
+    </com.google.android.material.appbar.AppBarLayout>
+
+    <androidx.core.widget.NestedScrollView android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        app:layout_behavior="@string/appbar_scrolling_view_behavior">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:padding="16dp">
+
+            <!-- Book cover + title card -->
+            <com.google.android.material.card.MaterialCardView android:layout_width="match_parent"
+                android:layout_height="wrap_content" app:cardCornerRadius="12dp" app:cardElevation="4dp">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="vertical" android:padding="16dp">
+                    <ImageView android:id="@+id/iv_detail_book_cover" android:layout_width="120dp"
+                        android:layout_height="180dp" android:layout_gravity="center_horizontal"
+                        android:scaleType="fitCenter" android:src="@android:drawable/ic_menu_gallery" />
+                    <TextView android:id="@+id/tv_low_stock_warning" android:layout_width="match_parent"
+                        android:layout_height="wrap_content" android:layout_marginTop="8dp"
+                        android:background="#FFEB3B" android:gravity="center" android:padding="8dp"
+                        android:text="⚠ Only 1 copy remaining!" android:textColor="#E65100"
+                        android:textStyle="bold" android:visibility="gone" />
+                    <TextView android:id="@+id/tv_detail_title" android:layout_width="wrap_content"
+                        android:layout_height="wrap_content" android:layout_marginTop="12dp"
+                        android:text="Title" android:textColor="@color/text_primary"
+                        android:textSize="22sp" android:textStyle="bold" />
+                    <TextView android:id="@+id/tv_detail_author" android:layout_width="wrap_content"
+                        android:layout_height="wrap_content" android:layout_marginTop="4dp"
+                        android:textColor="@color/text_secondary" android:textSize="16sp" />
+                    <com.google.android.material.chip.Chip android:id="@+id/chip_detail_category"
+                        style="@style/Widget.Material3.Chip.Assist" android:layout_width="wrap_content"
+                        android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="Category" />
+                    <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp" android:gravity="center_vertical" android:orientation="horizontal">
+                        <RatingBar android:id="@+id/rating_bar_display"
+                            style="@style/Widget.AppCompat.RatingBar.Small"
+                            android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:isIndicator="true" android:numStars="5" android:rating="0" />
+                        <TextView android:id="@+id/tv_rating_count" android:layout_width="wrap_content"
+                            android:layout_height="wrap_content" android:layout_marginStart="8dp"
+                            android:text="(0 reviews)" android:textColor="@color/text_secondary" android:textSize="13sp" />
+                    </LinearLayout>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Details -->
+            <com.google.android.material.card.MaterialCardView android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:layout_marginTop="12dp"
+                app:cardCornerRadius="8dp" app:cardElevation="2dp">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="vertical" android:padding="16dp">
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="Details" android:textStyle="bold" android:textSize="16sp"
+                        android:textColor="@color/text_primary" />
+                    <View android:layout_width="match_parent" android:layout_height="1dp"
+                        android:layout_marginVertical="8dp" android:background="@color/divider" />
+                    <TextView android:id="@+id/tv_detail_isbn" android:layout_width="wrap_content"
+                        android:layout_height="wrap_content" android:textColor="@color/text_secondary"
+                        android:textSize="14sp" android:text="ISBN:" />
+                    <TextView android:id="@+id/tv_detail_quantity" android:layout_width="wrap_content"
+                        android:layout_height="wrap_content" android:layout_marginTop="4dp"
+                        android:textColor="@color/text_secondary" android:textSize="14sp" android:text="Total:" />
+                    <TextView android:id="@+id/tv_detail_available" android:layout_width="wrap_content"
+                        android:layout_height="wrap_content" android:layout_marginTop="4dp"
+                        android:textColor="@color/text_secondary" android:textSize="14sp" android:text="Available:" />
+                    <TextView android:id="@+id/tv_detail_description" android:layout_width="wrap_content"
+                        android:layout_height="wrap_content" android:layout_marginTop="8dp"
+                        android:textColor="@color/text_primary" android:textSize="14sp" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Action buttons -->
+            <com.google.android.material.button.MaterialButton android:id="@+id/btn_borrow_book"
+                style="@style/Widget.Material3.Button" android:layout_width="match_parent"
+                android:layout_height="56dp" android:layout_marginTop="12dp"
+                android:text="@string/borrow_book" android:textSize="16sp" android:visibility="gone" />
+            <com.google.android.material.button.MaterialButton android:id="@+id/btn_edit_book"
+                style="@style/Widget.Material3.Button.TonalButton" android:layout_width="match_parent"
+                android:layout_height="56dp" android:layout_marginTop="8dp"
+                android:text="Edit Book" android:textSize="16sp" android:visibility="gone" />
+            <com.google.android.material.button.MaterialButton android:id="@+id/btn_wishlist"
+                style="@style/Widget.Material3.Button.OutlinedButton" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:layout_marginTop="8dp"
+                android:text="♡ Wishlist" android:visibility="gone" />
+
+            <!-- Reviews -->
+            <com.google.android.material.card.MaterialCardView android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:layout_marginTop="12dp"
+                app:cardCornerRadius="8dp" app:cardElevation="2dp">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="vertical" android:padding="16dp">
+                    <TextView android:id="@+id/tv_reviews_section" android:layout_width="wrap_content"
+                        android:layout_height="wrap_content" android:text="⭐ Reviews"
+                        android:textStyle="bold" android:textSize="16sp" android:textColor="@color/text_primary" />
+                    <View android:layout_width="match_parent" android:layout_height="1dp"
+                        android:layout_marginVertical="8dp" android:background="@color/divider" />
+                    <LinearLayout android:id="@+id/ll_reviews_container" android:layout_width="match_parent"
+                        android:layout_height="wrap_content" android:orientation="vertical" />
+                    <com.google.android.material.button.MaterialButton android:id="@+id/btn_add_review"
+                        style="@style/Widget.Material3.Button.TonalButton" android:layout_width="match_parent"
+                        android:layout_height="wrap_content" android:layout_marginTop="8dp"
+                        android:text="Write a Review" android:visibility="gone" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

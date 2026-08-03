@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="primary">#1F1F1F</color>
+    <color name="primary_dark">#1565C0</color>
+    <color name="primary_light">#1E3A5F</color>
+    <color name="accent">#FF79A8</color>
+
+    <color name="background">#121212</color>
+    <color name="surface">#1E1E1E</color>
+    <color name="card_background">#2C2C2C</color>
+
+    <color name="text_primary">#EFEFEF</color>
+    <color name="text_secondary">#AAAAAA</color>
+    <color name="text_hint">#666666</color>
+    <color name="text_white">#FFFFFF</color>
+
+    <color name="success">#4CAF50</color>
+    <color name="warning">#FF9800</color>
+    <color name="error">#F44336</color>
+    <color name="info">#2196F3</color>
+
+    <color name="available">#4CAF50</color>
+    <color name="low_stock">#FF9800</color>
+    <color name="not_available">#F44336</color>
+
+    <color name="white">#FFFFFF</color>
+    <color name="black">#000000</color>
+    <color name="transparent">#00000000</color>
+    <color name="divider">#3A3A3A</color>
+
+    <color name="quota_card_bg">#1A2C3D</color>
+    <color name="quota_card_text">#90CAF9</color>
+    <color name="overdue_card_bg">#2D1F0E</color>
+    <color name="overdue_card_text">#FFAB76</color>
+    <color name="stat_card_bg">#2C2C2C</color>
+    <color name="stat_label_text">#AAAAAA</color>
+    <color name="stat_total_text">#EFEFEF</color>
+    <color name="stat_issued_text">#FF8A80</color>
+    <color name="category_header_text">#EFEFEF</color>
+    <color name="category_subtext">#888888</color>
+    <color name="low_stock_text">#FFAB76</color>
+    <color name="icon_tint">#FFFFFF</color>
+</resources>

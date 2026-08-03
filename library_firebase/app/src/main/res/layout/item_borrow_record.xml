@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:layout_margin="8dp" app:cardCornerRadius="8dp" app:cardElevation="2dp">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="horizontal" android:padding="16dp">
+        <View android:id="@+id/status_indicator" android:layout_width="4dp"
+            android:layout_height="match_parent" android:layout_marginEnd="12dp"
+            android:background="@color/warning" />
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_weight="1" android:orientation="vertical">
+            <TextView android:id="@+id/tv_borrow_book_title" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:text="Book Title"
+                android:textColor="@color/text_primary" android:textSize="16sp" android:textStyle="bold" />
+            <TextView android:id="@+id/tv_borrow_user_name" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:layout_marginTop="4dp"
+                android:text="Borrower: John Doe" android:textColor="@color/text_secondary" android:textSize="14sp" />
+            <TextView android:id="@+id/tv_borrow_date" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:layout_marginTop="4dp"
+                android:text="Borrowed: Jan 01, 2024" android:textColor="@color/text_secondary" android:textSize="12sp" />
+            <TextView android:id="@+id/tv_expected_return" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:text="Due: Jan 15, 2024"
+                android:textColor="@color/text_secondary" android:textSize="12sp" />
+            <com.google.android.material.chip.Chip android:id="@+id/tv_borrow_status"
+                style="@style/Widget.Material3.Chip.Assist" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="BORROWED" />
+            <TextView android:id="@+id/tv_fine_amount" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:layout_marginTop="4dp"
+                android:textSize="12sp" android:textStyle="bold" android:visibility="gone" />
+            <Button android:id="@+id/btn_mark_fine_paid" style="@style/Widget.Material3.Button.TonalButton"
+                android:layout_width="wrap_content" android:layout_height="36dp"
+                android:layout_marginTop="4dp" android:text="Mark Fine Paid"
+                android:textSize="12sp" android:visibility="gone" />
+        </LinearLayout>
+        <com.google.android.material.button.MaterialButton android:id="@+id/btn_return_book"
+            style="@style/Widget.Material3.Button.TonalButton" android:layout_width="wrap_content"
+            android:layout_height="wrap_content" android:layout_gravity="center_vertical" android:text="Return" />
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>
