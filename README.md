@@ -1,171 +1,253 @@
-# 📚 Library Management Android App
+<h1 align="center">📚 Library Management App</h1>
 
-A complete Android Library Management System built with **Kotlin** using **MVVM Architecture** and **Material Design 3**.
+<p align="center">
+  <img src="https://img.shields.io/badge/Platform-Android-3DDC84?style=for-the-badge&logo=android&logoColor=white"/>
+  <img src="https://img.shields.io/badge/Language-Kotlin-7F52FF?style=for-the-badge&logo=kotlin&logoColor=white"/>
+  <img src="https://img.shields.io/badge/Architecture-MVVM-orange?style=for-the-badge"/>
+  <img src="https://img.shields.io/badge/UI-Material%20Design%203-blue?style=for-the-badge&logo=material-design&logoColor=white"/>
+  <img src="https://img.shields.io/badge/Status-Production%20Ready-brightgreen?style=for-the-badge"/>
+</p>
 
-This application helps manage books, users, and borrowing activities with separate access roles for administrators and students.
-
----
-
-# ✨ Features
-
-## 👤 User Management
-✅ User authentication  
-✅ Admin and Student role-based access  
-✅ Session persistence  
-✅ Secure logout  
-
-## 📚 Book Management
-✅ View all books  
-✅ Search books in real-time  
-✅ Filter by category  
-✅ Filter by availability  
-✅ Sort books by title and author  
-✅ View book details  
-✅ Add new books (Admin)  
-✅ Edit books (Admin)  
-✅ Delete books (Admin)  
-
-## 🔄 Borrow & Return System
-✅ Borrow books  
-✅ Return books  
-✅ Borrow history  
-✅ Overdue detection  
-✅ Automatic availability updates  
-
-## 📊 Dashboard
-✅ Total books statistics  
-✅ Available books count  
-✅ Borrowed books count  
-✅ Quick action buttons  
-✅ Role-based dashboard
-
-## 🎨 UI/UX
-✅ Material Design 3  
-✅ RecyclerView with custom adapters  
-✅ Bottom navigation  
-✅ Navigation drawer  
-✅ Responsive layout  
-✅ Modern Android interface  
+<p align="center">
+  A complete Android <strong>Library Management System</strong> built with <strong>Kotlin</strong>, following <strong>MVVM Architecture</strong> and <strong>Material Design 3</strong> guidelines.<br/>
+  Manage books, users, and borrowing activities with role-based access for administrators and students.
+</p>
 
 ---
 
-# 🏗️ Architecture
+## ✨ Features
 
-The project follows **MVVM (Model-View-ViewModel)** architecture.
+### 👤 User Management
+- ✅ User authentication with role-based access (Admin / Student)
+- ✅ Session persistence across app restarts
+- ✅ Secure logout with confirmation dialog
 
+### 📚 Book Management
+- ✅ View all books in a clean RecyclerView list
+- ✅ Real-time search by title or author
+- ✅ Filter by category and availability
+- ✅ Sort by title (A–Z / Z–A) and author (A–Z / Z–A)
+- ✅ Detailed book view
+- ✅ Add / Edit / Delete books *(Admin only)*
 
-Model
-└── Book, User, BorrowRecord
+### 🔄 Borrow & Return System
+- ✅ Borrow books *(Students)*
+- ✅ Return books with one tap
+- ✅ 14-day borrow period with overdue detection
+- ✅ Full borrow history per user
+- ✅ Automatic availability status updates
 
-View
-└── Activities & Fragments
+### 📊 Dashboard
+- ✅ Total, available, and borrowed book counts
+- ✅ Quick action cards
+- ✅ Role-based UI (Admin sees all records; Student sees their own)
 
-ViewModel
-└── Handles UI data and business logic
-
-Repository
-└── Manages application data
-
-
----
-
-# 🛠️ Technologies Used
-
-- Kotlin
-- Android Studio
-- Material Design 3
-- MVVM Architecture
-- ViewModel
-- LiveData
-- RecyclerView
-- SharedPreferences
-- Gson
-- Gradle
-
----
-
-# 📱 Application Screens
-
-(Add screenshots here)
-
-Example:
-
-- Login Screen
-- Dashboard
-- Book List
-- Book Details
-- Borrow History
-- Profile
+### 🎨 UI / UX
+- ✅ Material Design 3 components throughout
+- ✅ Bottom navigation + Navigation Drawer
+- ✅ Responsive layouts for all screen sizes
+- ✅ Smooth transitions and intuitive navigation
 
 ---
 
-# 🔑 Demo Accounts
+## 🏗️ Architecture
 
-## Admin Account
+This project follows **MVVM (Model-View-ViewModel)** with a clear separation of concerns:
 
+```
+com.library.management/
+├── activities/          → UI layer (Activities)
+├── fragments/           → UI layer (Fragments)
+├── adapters/            → RecyclerView Adapters
+├── viewmodels/          → Business logic & LiveData
+├── models/              → Data entities (Book, User, BorrowRecord)
+├── data/                → Repository (single source of truth)
+└── utils/               → Utility helpers
+```
 
-Email: admin@library.com
-Password: admin123
-
-
-## Student Account
-
-
-Email: john@student.com
-Password: student123
-
+```
+┌─────────────┐     observes     ┌──────────────┐     fetches     ┌────────────┐
+│  View       │ ─────────────▶  │  ViewModel   │ ──────────────▶ │ Repository │
+│  (Activity/ │ ◀─────────────  │  (LiveData)  │ ◀────────────── │            │
+│   Fragment) │    UI updates    └──────────────┘   data updates  └────────────┘
+└─────────────┘
+```
 
 ---
 
-# 🚀 Installation
+## 🛠️ Tech Stack
 
-### 1. Clone Repository
+| Category | Technology |
+|----------|-----------|
+| Language | Kotlin |
+| IDE | Android Studio |
+| Architecture | MVVM |
+| UI | Material Design 3 |
+| State Management | ViewModel + LiveData |
+| Lists | RecyclerView + Custom Adapters |
+| Persistence | SharedPreferences + Gson |
+| Build System | Gradle |
 
+---
+
+## 📂 Project Structure
+
+```
+LibraryManagementApp/
+├── app/
+│   └── src/main/
+│       ├── java/com/library/management/
+│       │   ├── activities/        # SplashActivity, LoginActivity, MainActivity,
+│       │   │                      # BookDetailsActivity, AddEditBookActivity, BorrowReturnActivity
+│       │   ├── fragments/         # DashboardFragment, BooksFragment,
+│       │   │                      # BorrowFragment, ProfileFragment
+│       │   ├── adapters/          # BookAdapter, BorrowRecordAdapter
+│       │   ├── viewmodels/        # BookViewModel
+│       │   ├── models/            # Book, User, BorrowRecord
+│       │   ├── data/              # LibraryRepository (CRUD, Auth, Borrow)
+│       │   └── utils/             # Helper utilities
+│       └── res/
+│           ├── layout/            # 14 XML layout files
+│           ├── values/            # strings.xml, colors.xml, themes.xml
+│           ├── menu/              # bottom_nav_menu.xml, drawer_menu.xml
+│           └── drawable/          # Icons and assets
+└── README.md
+```
+
+---
+
+## 🚀 Getting Started
+
+### Prerequisites
+- Android Studio **Hedgehog (2023.1.1)** or later
+- Android SDK **API 21+** (Android 5.0 Lollipop)
+- Kotlin **1.9+**
+
+### Installation
+
+**1. Clone the repository**
 ```bash
 git clone https://github.com/Vixhea/LibraryManagementApp.git
-2. Open Project
+```
 
-Open the project in Android Studio.
+**2. Open in Android Studio**
+```
+File → Open → Select the cloned folder
+```
 
-3. Sync Gradle
+**3. Sync Gradle**
+```
+Wait for Gradle sync to complete (requires internet connection)
+```
 
-Wait for Gradle dependencies to finish downloading.
+**4. Run the app**
+```
+Run → Run 'app'  (Shift + F10)
+Select an Emulator or a connected Android device
+```
 
-4. Run Application
+---
 
-Run the app on:
+## 🔑 Demo Accounts
 
-Android Emulator
-Physical Android Device
-💾 Data Storage
+| Role | Email | Password |
+|------|-------|----------|
+| 🔴 Admin | admin@library.com | admin123 |
+| 🟢 Student | john@student.com | student123 |
 
-Currently the application uses:
+> **Admin** can add, edit, and delete books and view all borrow records.  
+> **Student** can browse books, borrow/return, and view their own borrow history.
 
-✅ SharedPreferences
-✅ Gson for data serialization
+---
 
-The architecture can be extended to support:
+## 📦 Pre-loaded Sample Data
 
-Firebase Firestore
-Room Database
-REST API
-🔮 Future Improvements
-Cloud database integration
-Push notifications
-Dark mode
-Barcode scanning
-Online book synchronization
-Analytics dashboard
-📌 Project Status
+The app ships with **8 sample books** across multiple genres:
 
-✅ Completed
-✅ Fully Functional
-✅ Ready for Demonstration
-✅ Portfolio Project
+| # | Title | Author | Genre |
+|---|-------|--------|-------|
+| 1 | The Great Gatsby | F. Scott Fitzgerald | Fiction |
+| 2 | To Kill a Mockingbird | Harper Lee | Fiction |
+| 3 | 1984 | George Orwell | Science Fiction |
+| 4 | Pride and Prejudice | Jane Austen | Romance |
+| 5 | The Catcher in the Rye | J.D. Salinger | Fiction |
+| 6 | Harry Potter | J.K. Rowling | Fantasy |
+| 7 | The Hobbit | J.R.R. Tolkien | Fantasy |
+| 8 | Introduction to Algorithms | Thomas H. Cormen | Computer Science |
 
-📄 License
+---
 
-This project is developed for educational purposes.
+## 💾 Data Storage
 
+The app currently uses **local persistence**:
+- `SharedPreferences` for session and settings
+- `Gson` for serializing/deserializing model objects
 
-This length is more suitable for your GitHub because your app is not a small practice project — it has **17 Kotlin files, 19 XML files, MVVM, CRUD, authentication, and borrowing features**. A detailed README makes the project look much more professional.
+The architecture is designed to be easily extended to:
+- 🔥 **Firebase Firestore** *(recommended)*
+- 🗄️ **Room Database**
+- 🌐 **REST API** via Retrofit
+
+---
+
+## 🔮 Roadmap
+
+- [ ] Cloud database integration (Firebase Firestore)
+- [ ] Push notifications for overdue books
+- [ ] Dark mode support
+- [ ] ISBN barcode scanning
+- [ ] Analytics dashboard for Admin
+- [ ] Export borrow reports as PDF
+- [ ] Unit & integration tests
+
+---
+
+## 🎨 Design Patterns Used
+
+| Pattern | Usage |
+|---------|-------|
+| MVVM | Overall architecture |
+| Repository | Data access abstraction |
+| Singleton | LibraryRepository instance |
+| Observer | LiveData observation |
+| ViewHolder | RecyclerView optimization |
+| Builder | AlertDialog creation |
+
+---
+
+## 🛡️ Security
+
+- ✅ Role-based access control (Admin / Student)
+- ✅ Session management with auto-login
+- ✅ Password field with visibility toggle
+- ✅ Input validation on all forms
+
+---
+
+## 🐛 Troubleshooting
+
+| Problem | Solution |
+|---------|----------|
+| Gradle sync fails | Check internet connection; `File → Invalidate Caches / Restart` |
+| Build errors | `Build → Clean Project`, then `Build → Rebuild Project` |
+| App crashes | Check Logcat for error details; verify SDK version matches `build.gradle` |
+| Emulator lag | Increase RAM allocation in AVD Manager |
+
+---
+
+## 📄 License
+
+This project is developed for **educational purposes**.  
+Feel free to fork, study, and build upon it.
+
+---
+
+## 🙋 Author
+
+**Vixhea**  
+🔗 GitHub: [@Vixhea](https://github.com/Vixhea)  
+📌 Repository: [LibraryManagementApp](https://github.com/Vixhea/LibraryManagementApp)
+
+---
+
+<p align="center">Made with ❤️ using Kotlin &amp; Material Design 3</p>
